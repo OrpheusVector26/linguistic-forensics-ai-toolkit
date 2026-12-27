@@ -1,0 +1,13 @@
+name: CI
+on: { push: { branches: ["main"] }, workflow_dispatch: }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy scipy
+      - run: python forensic_linguistics_toolkit.py
+      - run: cd psychologist-mind-v1.6 && python eval/smoke_test.py && python cli.py markers "I guess maybe sort of" && python cli.py parts "stay in control"
