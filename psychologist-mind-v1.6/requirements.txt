@@ -1,0 +1,1 @@
+# Pure Python core; torch optional for SNN demo
